@@ -1,0 +1,48 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="row bg-white p-4 rounded shadow-sm">
+    <div class="col-md-6">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+        {% else %}
+            <img src="https://via.placeholder.com/600x400" class="img-fluid rounded">
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Home</a></li>
+                <li class="breadcrumb-item active">{{ product.name }}</li>
+            </ol>
+        </nav>
+        <h1 class="display-5 font-weight-bold">{{ product.name }}</h1>
+        <h2 class="text-success mb-4">${{ product.price }}</h2>
+        <hr>
+        <p class="lead text-secondary">{{ product.description }}</p>
+        
+        <form action="{% url 'add_to_cart' product.pk %}" method="POST" class="mt-4">
+            {% csrf_token %}
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Add to Shopping Cart</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <p>Price: <strong>${{ product.price }}</strong></p>
+    <form action="{% url 'add_to_cart' product.pk %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" style="padding: 10px 20px; background: blue; color: white; border: none; cursor: pointer;">
+            Add to Cart
+        </button>
+    </form>
+    <br>
+    <a href="{% url 'product_list' %}">Back to Products</a>
+</body>
+</html>
